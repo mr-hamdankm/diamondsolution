@@ -1,0 +1,55 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--white);
+  /* overflow: hidden; */
+}
+
+/* Background slideshow with fade */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  animation: slideShow 24s infinite;
+  z-index: 0;
+  filter: brightness(0.6); /* keep text readable */
+}
+
+/* Text overlay stays above */
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keyframes for slideshow */
+@keyframes slideShow {
+  0%, 10%   { background-image: url('Industrial\ Trading.png'); opacity: 1; }
+  25%, 35%  { background-image: url('cobots.png'); opacity: 1; }
+  45%, 55%  { background-image: url('medical\ equipment.png'); opacity: 1; }
+  65%, 75%  { background-image: url('pcbmanufacturing.png'); opacity: 1; }
+  100%      { background-image: url('epc.jpeg'); opacity: 1; }
+}
+.navbar {
+  position: relative;
+  z-index: 10;  /* navbar always stays above */
+}
+
+.hero::before {
+  z-index: 1;   /* background below */
+}
+
+.hero .container {
+  z-index: 2;   /* text stays above background */
+  position: relative;
+  padding-top: 120px; /* add space so text doesn’t hide under navbar */
+}
